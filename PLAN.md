@@ -1,0 +1,11 @@
+# SIRENE — The flood dispatcher that refuses to invent an address
+Arena: Twilio Voice AI Hackathon Track 1 The Voice AI Agent (Devpost), $30,000 cash (7.5k/3k per track + 6x $1,500 honorable = 10 pemenang tunai), tutup 25 Jan 2027 17:00 PT. Online, dewasa hampir semua negara kecuali sanksi/Brazil/Quebec.
+Hook: "The phone rings at 2 a.m. in a flooded street. In 15 seconds SIRENE has asked the exact location, the water height, and who is trapped — and it refuses to create a rescue ticket until the address is verified, because a hallucinated address sends the boat to the wrong street."
+Kenapa menang (ATM 23 Des): lapangan awal membuktikan bahasa lokal + transaksi selesai + booking reference masuk kelas; kelemahan booking generik = mudah ditiru, tanpa taruhan, guardrail tipis. SIRENE menyerang taruhan nyawa: banjir Indonesia, triase deterministik, penolakan mengarang sebagai fitur utama.
+Produk totalitas:
+1. Triase suara Bahasa Indonesia + Inggris: lokasi persis, landmark, ketinggian air (mata kaki/lutut/pinggang/dada), siapa terjebak (anak/lansia/disabilitas), listrik/gas, kebutuhan evakuasi/perahu/medis. Skor prioritas P1-P4 deterministik dengan alasan per faktor.
+2. Guardrail refuse-first: alamat samar = tanya ulang terarah, bukan karang; klaim medis di luar triase = eskalasi manusia; janji waktu tiba DILARANG; nomor penelepon ditampilkan termasking; setiap fakta tiket punya sumber ucapan penelepon.
+3. Tiket selesai: kode tiket, ringkasan SMS (Twilio Messages), callback terjadwal, papan dispatcher live dengan antrean prioritas + peta skematik zona.
+4. Server riil di repo: TwiML + Conversation Relay websocket (Node, tanpa dependensi berat), mesin dialog yang sama persis dengan demo web (satu core.js dipakai dua-duanya — yang juri dengar di telepon = yang terlihat di demo).
+5. Demo web: simulasi panggilan dengan suara browser (speechSynthesis) + ketik + 3 skenario sekali klik (banjir pinggang ada bayi / genangan mata kaki / alamat samar yang ditolak), berlabel SIMULASI jujur sampai nomor Twilio aktif.
+Kebutuhan Mad: akun Twilio upgraded + nomor yang bisa ditelepon juri + kode promo $25 (minta sesudah 4 Jan, sebelum 22 Jan 2027; kode tidak terbit 23 Des-4 Jan), uji panggilan riil, video YouTube publik <3 menit.

@@ -1,0 +1,52 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIRENE — the flood dispatcher that refuses to invent an address</title>
+<link rel="stylesheet" href="styles.css"></head><body>
+<header>
+  <div class="brand">🚨 SIRENE</div>
+  <div class="tag">The phone rings at 2 a.m. in a flooded street. In 15 seconds SIRENE has asked the exact
+  location, the water height, and who is trapped — and it <b>refuses to create a rescue ticket until the
+  address is verified</b>, because a hallucinated address sends the boat to the wrong street.</div>
+  <div class="badges"><span>Twilio Voice AI Hackathon · Track 1</span><span>Conversation Relay</span>
+  <span id="modeBadge">MODE: WEB SIMULATION (same core.js as the phone server — labelled honestly until the Twilio number is live)</span></div>
+</header>
+
+<section class="scenarios">
+  <button data-sc="p1">▶ Scenario: waist-high, baby + grandmother</button>
+  <button data-sc="vague">▶ Scenario: vague address (we refuse)</button>
+  <button data-sc="ankle">▶ Scenario: ankle-deep, supplies</button>
+  <button id="resetBtn">↺ New call</button>
+  <label class="toggle"><input type="checkbox" id="voiceOn" checked> 🔊 SIRENE speaks (browser voice)</label>
+</section>
+
+<main>
+  <section class="panel phone-panel">
+    <h2>📞 Live call <small>Bahasa Indonesia + English · type or tap a scenario</small></h2>
+    <div id="callLog" class="call-log"></div>
+    <div class="composer">
+      <input id="callerText" placeholder="Caller says… e.g. Jalan Melati nomor 12 dekat masjid">
+      <button id="sendBtn" class="big">Send</button>
+    </div>
+    <div class="quick">
+      <button data-say="halo tolong banjir">“halo tolong banjir”</button>
+      <button data-say="Jalan Melati nomor 12 dekat masjid Al-Ikhlas">give verified address</button>
+      <button data-say="di sini rumah saya pokoknya">give vague address</button>
+      <button data-say="air setinggi pinggang dan masih naik">waist-high, rising</button>
+      <button data-say="ada 6 orang, ada bayi dan nenek lansia">baby + grandmother</button>
+      <button data-say="ada kabel listrik di air, butuh perahu evakuasi">electricity + boat</button>
+      <button data-say="kapan datang berapa lama">ask ETA (refused)</button>
+      <button data-say="ya benar">confirm ✓</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>🗂 Dispatcher board <small>every fact sourced from the caller — nothing invented</small></h2>
+    <div id="board" class="board"></div>
+    <div id="ticketCard"></div>
+    <h3>Schematic zone map <small>(illustrative grid, not a real map — tickets plot by priority)</small></h3>
+    <svg id="zoneMap" viewBox="0 0 640 260" role="img" aria-label="schematic flood zone map"></svg>
+  </section>
+</main>
+<footer>SIRENE · deterministic triage core shared by web demo + Twilio Conversation Relay server ·
+refuses vague addresses &amp; invented ETAs · MIT</footer>
+<script src="core.js"></script><script src="app.js"></script></body></html>

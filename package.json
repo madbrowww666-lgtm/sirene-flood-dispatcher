@@ -1,0 +1,9 @@
+{
+  "name": "sirene",
+  "version": "1.0.0",
+  "description": "Flood dispatcher voice agent that refuses to invent an address (Twilio Conversation Relay)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "python3 evaluate.py" },
+  "license": "MIT",
+  "dependencies": { "ws": "^8.17.0" }
+}
